@@ -29,7 +29,7 @@ requirements:
   host:
     - python
     - pip
-    - eigen
+    - eigen >=3.4,<5  # autodiff 1.1.2 does not compile with Eigen 5 (autodiff issue #392)
     - catch2 =3
     - pybind11
     - pybind11-stubgen
