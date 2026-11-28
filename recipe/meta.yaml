@@ -22,7 +22,7 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
-    - cmake <=3.31
+    - cmake >=3.16,<4
     - ninja
     - ccache
 
@@ -43,7 +43,7 @@ test:
   requires:
     - {{ compiler('c') }}
     - {{ compiler('cxx') }}
-    - cmake <=3.31
+    - cmake >=3.16,<4
     - ninja
   files:
     - test/
