@@ -9,7 +9,7 @@ source:
   sha256: 86f68aabdae1eed214bfbf0ddaa182c78ea1bb99e4df404efb7b94d30e06b744
 
 build:
-  number: 1
+  number: 2
 
 requirements:
   build:
@@ -22,14 +22,14 @@ requirements:
     - {{ compiler('c') }}
     - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
-    - cmake <=3.31
+    - cmake >=3.16,<4
     - ninja
     - ccache
 
   host:
     - python
     - pip
-    - eigen
+    - eigen >=3.4,<5  # autodiff 1.1.2 does not compile with Eigen 5 (autodiff issue #392)
     - catch2 =3
     - pybind11
     - pybind11-stubgen
@@ -43,7 +43,7 @@ test:
   requires:
     - {{ compiler('c') }}
     - {{ compiler('cxx') }}
-    - cmake <=3.31
+    - cmake >=3.16,<4
     - ninja
   files:
     - test/
